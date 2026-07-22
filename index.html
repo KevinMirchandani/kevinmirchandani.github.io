@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kevin Mirchandani — Portfolio</title>
+<meta name="description" content="Backend & distributed systems engineer. Payments, checkout & the systems behind a billion transactions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f2ea;--bg2:#241f1a;--card:#fffdf9;
+  --ink:#241f1a;--ink70:rgba(36,31,26,.72);--ink55:rgba(36,31,26,.55);
+  --line:rgba(36,31,26,.14);--accent:oklch(0.58 0.14 45);
+  --accent-soft:rgba(203,116,58,.08);--footer-ink:rgba(247,242,234,.75);
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Public Sans',system-ui,sans-serif;transition:background .35s ease,color .35s ease}
+a{color:inherit;text-decoration:none}
+.site{background:var(--bg);color:var(--ink);min-height:100vh;transition:background .35s ease,color .35s ease}
+.serif{font-family:'Libre Caslon Text',serif}
+img{max-width:100%}
+
+/* ---- nav ---- */
+.nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 7vw;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-brand{font-family:'Libre Caslon Text',serif;font-size:17px;font-style:italic}
+.nav-links{display:flex;gap:26px;align-items:center;font-size:13px;font-weight:500;color:var(--ink55)}
+.nav-link{transition:color .15s}
+.nav-link:hover{color:var(--accent)}
+.nav-resume{background:var(--accent);color:#f7f2ea;border-radius:99px;padding:8px 18px;font-weight:600}
+.theme-btn{width:34px;height:34px;border:1.5px solid var(--line);border-radius:99px;display:grid;place-items:center;cursor:pointer;font-size:15px;color:var(--ink);user-select:none;transition:border-color .15s;background:none}
+.theme-btn:hover{border-color:var(--accent)}
+
+/* ---- generic pieces ---- */
+.section{padding:64px 7vw;border-bottom:1.5px solid var(--line);scroll-margin-top:80px}
+.section-title{font-family:'Libre Caslon Text',serif;font-size:30px}
+.tag{font-size:12px;font-weight:500;border:1.5px solid var(--line);border-radius:99px;padding:5px 13px;color:var(--ink55)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ---- hero ---- */
+.hero{padding:72px 7vw 72px;border-bottom:1.5px solid var(--line)}
+.hero-eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+.hero-headline{font-family:'Libre Caslon Text',serif;font-size:clamp(38px,4.6vw,60px);line-height:1.08;letter-spacing:-.01em;max-width:860px;text-wrap:balance}
+.hero-headline em{color:var(--accent);font-style:italic}
+.hero-grid{display:grid;grid-template-columns:1fr 280px;gap:56px;margin-top:44px;align-items:end}
+.hero-copy{font-size:16.5px;line-height:1.7;color:var(--ink70);max-width:540px}
+.hero-actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{border-radius:99px;padding:12px 24px;font-size:14px;font-weight:600;transition:opacity .15s,border-color .15s}
+.btn-solid{background:var(--ink);color:var(--bg)}
+.btn-solid:hover{opacity:.85}
+.btn-outline{border:1.5px solid var(--line);font-weight:500}
+.btn-outline:hover{border-color:var(--accent)}
+.hero-photo{width:280px;height:330px;object-fit:cover;object-position:50% 42%;border-radius:2px;box-shadow:10px 10px 0 var(--accent);display:block}
+
+@media (max-width:780px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-photo{width:100%;height:auto;max-height:360px}
+}
+
+/* ---- about ---- */
+.about-grid{display:grid;grid-template-columns:240px 1fr;gap:48px;align-items:start}
+.about-copy{font-size:16px;line-height:1.75;color:var(--ink70);max-width:640px}
+
+/* ---- experience ---- */
+.exp-grid{display:grid;grid-template-columns:230px 1fr;gap:52px;align-items:start}
+.job-tabs{display:flex;flex-direction:column;border-left:2px solid var(--line)}
+.job-tab{cursor:pointer;padding:14px 20px;font-size:14px;font-weight:400;color:var(--ink55);border-left:2px solid transparent;margin-left:-2px;background:transparent;transition:all .18s ease}
+.job-tab:hover{color:var(--accent);background:var(--accent-soft)}
+.job-tab.active{font-weight:700;color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft)}
+.job-detail{min-height:300px}
+.job-role{font-size:21px;font-weight:700}
+.job-role span{color:var(--accent)}
+.job-meta{font-size:13px;color:var(--ink55);margin-top:6px;font-family:ui-monospace,Menlo,monospace}
+.job-bullets{display:flex;flex-direction:column;gap:14px;margin-top:24px}
+.job-bullet{display:grid;grid-template-columns:16px 1fr;gap:12px;font-size:15px;line-height:1.65;color:var(--ink70);max-width:620px}
+.job-bullet .mark{color:var(--accent);font-weight:700}
+.job-tags{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}
+
+@media (max-width:780px){
+  .exp-grid, .about-grid{grid-template-columns:1fr}
+  .job-tabs{flex-direction:row;flex-wrap:wrap;border-left:none;border-bottom:2px solid var(--line)}
+}
+
+/* ---- work / carousels ---- */
+.work-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.work-head + .work-intro{margin-top:0}
+.work-intro{font-size:15px;line-height:1.65;color:var(--ink70);max-width:620px;margin-bottom:28px}
+.work-intro strong{color:var(--accent)}
+.carousel{overflow:hidden;border:1.5px solid var(--line);background:var(--card)}
+.carousel-track{display:flex;transition:transform .45s cubic-bezier(.22,.8,.3,1)}
+.slide{flex:none;width:100%;padding:36px 28px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:20px;min-height:460px}
+.slide.slide-center{justify-content:center}
+.slide-tag{display:flex;align-items:center;gap:8px}
+.slide-tag .dot{width:7px;height:7px;border-radius:99px;background:var(--accent)}
+.slide-tag .label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink55)}
+.behind{border-top:1px solid var(--line);padding:20px 28px 8px}
+.behind-label{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink55);margin-bottom:12px}
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.flow-node{flex:none;padding:9px 14px;border:1.5px solid var(--line);border-radius:8px;background:transparent;color:var(--ink55);font-size:12px;font-weight:600;transition:all .3s}
+.flow-arrow{font-size:17px;font-weight:700;transition:color .3s;color:var(--line)}
+.carousel-foot{display:flex;justify-content:space-between;align-items:center;padding:16px 28px 20px;gap:16px;flex-wrap:wrap}
+.carousel-caption{font-size:14px;line-height:1.5;color:var(--ink70);max-width:520px}
+.carousel-caption .num{font-family:'Libre Caslon Text',serif;font-size:20px;color:var(--accent);margin-right:10px}
+.carousel-nav{display:flex;gap:10px;flex:none}
+.nav-circle{width:40px;height:40px;border-radius:99px;display:grid;place-items:center;font-size:16px;cursor:pointer;user-select:none;transition:border-color .15s,opacity .15s;border:none}
+.nav-prev{border:1.5px solid var(--line);background:none;color:var(--ink)}
+.nav-prev:hover{border-color:var(--accent)}
+.nav-next{background:var(--ink);color:var(--bg)}
+.nav-next:hover{opacity:.85}
+.dots{display:flex;gap:8px;padding:0 28px 20px}
+.dot-btn{height:7px;border-radius:99px;background:var(--line);cursor:pointer;transition:all .3s;display:inline-block;border:none;padding:0}
+
+.work-section-title{font-family:'Libre Caslon Text',serif;font-size:30px}
+
+/* ---- more projects ---- */
+.projects{display:grid;grid-template-columns:1fr;gap:28px;margin-top:28px}
+.project-card{border:1.5px solid var(--line);background:var(--card);display:grid;align-items:stretch}
+.project-cmsx{grid-template-columns:1fr 360px}
+.project-eta{grid-template-columns:1fr 340px}
+.project-media{padding:20px;box-sizing:border-box;align-self:stretch}
+.project-media-inner{background:#fff;border:1px solid var(--line);border-radius:10px;height:100%;min-height:220px;box-sizing:border-box;padding:18px;display:flex;align-items:center;justify-content:center}
+.project-media-inner img{width:100%;height:184px;object-fit:contain}
+.project-eta-media{height:520px;padding:24px;box-sizing:border-box;border-right:1.5px solid var(--line);position:relative}
+.project-body{padding:22px 24px 26px}
+.project-eta .project-body{padding:28px 26px;display:flex;flex-direction:column;justify-content:center}
+.project-title{font-size:18px;font-weight:700}
+.project-eta .project-title{font-size:20px}
+.project-meta{font-size:12px;color:var(--ink55);margin-top:4px;font-family:ui-monospace,Menlo,monospace}
+.project-desc{font-size:14px;line-height:1.65;color:var(--ink70);margin-top:10px}
+.project-eta .project-desc{font-size:14.5px;line-height:1.68;margin-top:14px}
+.project-note{font-size:13px;line-height:1.6;color:var(--ink55);margin-top:12px}
+.project-tags{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.project-eta .project-tags{margin-top:18px}
+
+@media (max-width:780px){
+  .project-cmsx,.project-eta{grid-template-columns:1fr}
+  .project-eta-media{border-right:none;border-bottom:1.5px solid var(--line)}
+}
+
+/* ---- skills + education ---- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.split-title{font-family:'Libre Caslon Text',serif;font-size:24px;margin-bottom:20px}
+.skills-list{display:flex;flex-direction:column;gap:16px;font-size:14px;line-height:1.7;color:var(--ink70)}
+.skills-list b{font-weight:700;color:var(--ink)}
+.edu-item{padding:18px 0;border-top:1px solid var(--line)}
+.edu-school{font-size:16px;font-weight:700}
+.edu-meta{font-size:13.5px;color:var(--ink55);margin-top:3px}
+.edu-detail{font-size:13.5px;color:var(--ink70);margin-top:8px}
+.edu-awards{font-size:13.5px;color:var(--ink70)}
+.star{color:var(--accent);font-weight:700}
+
+@media (max-width:780px){ .split{grid-template-columns:1fr} }
+
+/* ---- footer ---- */
+.footer{background:var(--bg2);color:var(--footer-ink);padding:72px 7vw 32px}
+.footer-headline{font-family:'Libre Caslon Text',serif;font-size:clamp(30px,3.4vw,44px);line-height:1.15;max-width:700px;color:#f7f2ea}
+.footer-headline em{color:var(--accent);font-style:italic}
+.footer-actions{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.footer-btn-accent{background:var(--accent);color:#f7f2ea;border-radius:99px;padding:13px 26px;font-size:14px;font-weight:600;transition:opacity .15s}
+.footer-btn-accent:hover{opacity:.85}
+.footer-btn-outline{border:1.5px solid rgba(247,242,234,.25);border-radius:99px;padding:13px 26px;font-size:14px;font-weight:500;color:#f7f2ea;transition:color .15s}
+.footer-btn-outline:hover{color:var(--accent)}
+.footer-bottom{display:flex;justify-content:space-between;margin-top:64px;padding-top:22px;border-top:1px solid rgba(247,242,234,.15);font-size:12.5px;color:rgba(247,242,234,.45)}
+.footer-copy{font-family:'Libre Caslon Text',serif;font-style:italic}
+</style>
+</head>
+<body>
+<div id="root" class="site">
+
+  <!-- ============ NAV ============ -->
+  <div class="nav">
+    <a href="#top" class="nav-brand">Kevin Mirchandani</a>
+    <div class="nav-links">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#experience" class="nav-link">Experience</a>
+      <a href="#work" class="nav-link">Projects</a>
+      <a href="#education" class="nav-link">Education</a>
+      <a href="assets/uploads/resume.pdf" target="_blank" class="nav-resume">Resume ↗</a>
+      <button id="themeToggle" class="theme-btn" title="Toggle dark mode" type="button">☾</button>
+    </div>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <div id="top" class="hero">
+    <div class="reveal hero-eyebrow">Backend &amp; Distributed Systems Engineer</div>
+    <div class="reveal hero-headline">Payments, checkout &amp; the systems <em>behind</em> a billion transactions.</div>
+    <div class="hero-grid">
+      <div class="reveal">
+        <div class="hero-copy">Three and a half years shipping production code at Paytm and Shiprocket — India's largest fintech and e-commerce shipping platforms. Now at Cornell for an M.Eng in Computer Science, focused on compilers and cloud systems.</div>
+        <div class="hero-actions">
+          <a href="assets/uploads/resume.pdf" target="_blank" class="btn btn-solid">View Resume ↗</a>
+          <a href="https://github.com/TheRealKevin" target="_blank" class="btn btn-outline">GitHub</a>
+          <a href="mailto:km2285@cornell.edu" class="btn btn-outline">km2285@cornell.edu</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <img class="hero-photo" src="assets/uploads/photo.jpg" alt="Kevin Mirchandani at the Louvre">
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <div id="about" class="section">
+    <div class="about-grid">
+      <div class="reveal section-title">About</div>
+      <div class="reveal about-copy">
+        I care about the unglamorous parts of software: the tokenization service that never leaks a card number, the checkout flow that recovers a sale at 2am, the dashboard that catches a regression before users do. At Paytm I worked inside the Payments Gateway; at Shiprocket I designed revenue-recovering distributed systems for thousands of Shopify sellers. I'm a U.S. citizen, currently in Ithaca, NY — graduating December 2026 and looking for backend / infrastructure roles.
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ EXPERIENCE (tabbed) ============ -->
+  <div id="experience" class="section">
+    <div class="reveal section-title" style="margin-bottom:36px">Experience</div>
+    <div class="reveal exp-grid">
+      <div class="job-tabs" id="jobTabs"></div>
+      <div class="job-detail">
+        <div class="job-role" id="jobRole"></div>
+        <div class="job-meta" id="jobMeta"></div>
+        <div class="job-bullets" id="jobBullets"></div>
+        <div class="job-tags" id="jobTags"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FEATURED WORK ============ -->
+  <div id="work" class="section">
+    <div class="reveal work-head">
+      <div class="work-section-title">Featured Work</div>
+      <div style="font-size:13px;color:var(--ink55)">Abandon Order Links · how the feature works</div>
+    </div>
+    <div class="reveal work-intro">WhatsApp-triggered cart recovery for Shopify sellers — average <strong>17% of lost sales recovered</strong>. Step through the shopper's journey:</div>
+
+    <!-- ===== AOL carousel ===== -->
+    <div class="reveal carousel">
+      <div class="carousel-track" id="aolTrack">
+
+        <!-- A1: WhatsApp recovery message -->
+        <div class="slide">
+          <div class="slide-tag"><span class="dot"></span><span class="label">SHIPROCKET → WHATSAPP → SHOPPER</span></div>
+          <div style="width:360px;max-width:100%;border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.12);border:1.5px solid rgba(0,0,0,.08)">
+            <div style="background:#075e54;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:11px">
+              <span style="font-size:18px">‹</span>
+              <div style="width:34px;height:34px;border-radius:99px;background:#25d366;display:grid;place-items:center;font-size:15px;font-weight:700">S</div>
+              <div style="line-height:1.2"><div style="font-size:14px;font-weight:600">Shopify Store</div><div style="font-size:11px;color:rgba(255,255,255,.7)">business account</div></div>
+            </div>
+            <div style="background:#e5ddd5;padding:16px 14px;min-height:300px;display:flex;flex-direction:column;gap:8px">
+              <div style="align-self:center;background:#fcf4cb;color:#5b5645;font-size:10.5px;padding:4px 10px;border-radius:6px">Today</div>
+              <div style="align-self:flex-start;max-width:270px;background:#fff;border-radius:10px 10px 10px 2px;box-shadow:0 1px 1px rgba(0,0,0,.08);overflow:hidden">
+                <img src="https://colorfulstandard.com/cdn/shop/files/CS6010_Male_OrganicCottonCap-DeepBlack_2_19ff1aee-3baa-4093-ab92-dcb114b0fbfa.jpg?v=1738186435&width=2048" alt="CAP" style="width:100%;height:150px;object-fit:cover;display:block">
+                <div style="padding:10px 12px 11px">
+                  <div style="font-size:13px;color:#111;line-height:1.5">Hi Kevin 👋 Your <strong>CAP</strong> is still waiting for you in your cart. Click below to resume your shopping journey and check out in seconds.</div>
+                  <div style="margin-top:10px;border-top:1px solid #eee;padding-top:9px;display:flex;align-items:center;justify-content:center;gap:6px;color:#027eb5;font-size:13.5px;font-weight:600">🔗 Resume checkout →</div>
+                  <div style="text-align:right;font-size:10px;color:#8a8a8a;margin-top:6px">10:24 AM</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- A2: resume & pay -->
+        <div class="slide">
+          <div class="slide-tag"><span class="dot"></span><span class="label">SHOPPER · RESUME &amp; PAY</span></div>
+          <div style="width:380px;max-width:100%;background:#f4f3f8;border:1.5px solid rgba(0,0,0,.08);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box">
+            <div style="display:flex;align-items:center;justify-content:center;gap:6px"><span style="width:9px;height:16px;background:#5b46e5;border-radius:2px;transform:skewX(-8deg)"></span><span style="width:9px;height:16px;background:#22c55e;border-radius:2px;transform:skewX(-8deg)"></span></div>
+            <div style="background:#fff;border-radius:12px;padding:14px 16px">
+              <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:14px;font-weight:700;color:#1a1a1a">Order summary <span style="color:#8a8a8a;font-weight:400">(1 Item)</span></span><span style="font-size:14px;color:#1a1a1a"><span style="color:#b0b0b0;text-decoration:line-through">$25</span> <strong>$20</strong> ›</span></div>
+            </div>
+            <div style="background:#fff;border-radius:12px;padding:14px 16px">
+              <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:14px;font-weight:700;color:#1a1a1a">Delivery details</span><span style="font-size:13px;font-weight:600;color:#5b46e5">Change</span></div>
+              <div style="display:flex;align-items:center;gap:8px;margin-top:8px"><span style="font-size:13px;font-weight:600;color:#1a1a1a">Kevin Mirchandani</span><span style="font-size:10px;font-weight:600;color:#5b46e5;background:#efecff;border-radius:99px;padding:2px 8px">Home</span></div>
+              <div style="font-size:12px;color:#6a6a6a;margin-top:5px;line-height:1.45">Duffield Hall, 343 Campus Rd, Cornell University, Ithaca, NY 14853</div>
+              <div style="font-size:12px;color:#6a6a6a;margin-top:4px">📞 (555) 010-4901</div>
+            </div>
+            <div style="background:#fff;border-radius:12px;padding:14px 16px">
+              <div style="font-size:14px;font-weight:700;color:#1a1a1a;margin-bottom:10px">Pay via</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px dashed #e3e3e3">
+                <div style="font-size:13.5px;font-weight:600;color:#1a1a1a"> Apple Pay</div>
+                <div style="font-size:13.5px;font-weight:700;color:#1a1a1a">$20.00 ›</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px">
+                <div style="font-size:13.5px;font-weight:600;color:#1a1a1a">💳 Card payment</div>
+                <div style="font-size:13.5px;font-weight:700;color:#1a1a1a">$20.00 ⌄</div>
+              </div>
+            </div>
+            <div style="background:#111;color:#fff;border-radius:10px;padding:14px;font-size:15px;font-weight:700;text-align:center">Pay $20 · Buy Now</div>
+          </div>
+        </div>
+
+        <!-- A3: WhatsApp order confirmation -->
+        <div class="slide">
+          <div class="slide-tag"><span class="dot"></span><span class="label">SHIPROCKET → WHATSAPP → SHOPPER</span></div>
+          <div style="width:360px;max-width:100%;border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.12);border:1.5px solid rgba(0,0,0,.08)">
+            <div style="background:#075e54;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:11px">
+              <span style="font-size:18px">‹</span>
+              <div style="width:34px;height:34px;border-radius:99px;background:#25d366;display:grid;place-items:center;font-size:15px;font-weight:700">S</div>
+              <div style="line-height:1.2"><div style="font-size:14px;font-weight:600">Shopify Store</div><div style="font-size:11px;color:rgba(255,255,255,.7)">business account</div></div>
+            </div>
+            <div style="background:#e5ddd5;padding:16px 14px;min-height:300px;display:flex;flex-direction:column;gap:8px">
+              <div style="align-self:flex-start;max-width:290px;background:#fff;border-radius:10px 10px 10px 2px;box-shadow:0 1px 1px rgba(0,0,0,.08);overflow:hidden">
+                <div style="background:#eafbf0;color:#16a34a;font-size:12.5px;font-weight:700;padding:9px 12px;display:flex;align-items:center;gap:6px">✓ Order confirmed</div>
+                <div style="padding:11px 12px">
+                  <div style="display:flex;gap:10px;align-items:center">
+                    <img src="https://colorfulstandard.com/cdn/shop/files/CS6010_Male_OrganicCottonCap-DeepBlack_2_19ff1aee-3baa-4093-ab92-dcb114b0fbfa.jpg?v=1738186435&width=2048" alt="CAP" style="width:54px;height:54px;border-radius:8px;object-fit:cover;flex:none">
+                    <div style="flex:1">
+                      <div style="font-size:13px;font-weight:600;color:#111">CAP</div>
+                      <div style="font-size:11.5px;color:#8a8a8a;margin-top:2px">Qty 1 · Deep Black</div>
+                    </div>
+                    <div style="font-size:13px;font-weight:600;color:#111">$20.00</div>
+                  </div>
+                  <div style="border-top:1px solid #eee;margin-top:10px;padding-top:9px;display:flex;justify-content:space-between;align-items:center">
+                    <span style="font-size:13px;font-weight:700;color:#111">Order total</span>
+                    <span style="font-size:14px;font-weight:700;color:#111">$20.00</span>
+                  </div>
+                  <div style="font-size:11.5px;color:#6a6a6a;margin-top:8px;line-height:1.45">Thanks, Kevin! Your order is confirmed and on its way. 🎉</div>
+                  <div style="text-align:right;font-size:10px;color:#8a8a8a;margin-top:6px">10:26 AM</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="behind">
+        <div class="behind-label">Behind the scenes</div>
+        <div class="flow" id="aolFlow">
+          <div class="flow-node" data-node="0">Shopper</div>
+          <div class="flow-arrow" data-arrow="0">→</div>
+          <div class="flow-node" data-node="1">WhatsApp</div>
+          <div class="flow-arrow" data-arrow="1">→</div>
+          <div class="flow-node" data-node="2">Shiprocket</div>
+          <div class="flow-arrow" data-arrow="2">→</div>
+          <div class="flow-node" data-node="3">Merchant Store</div>
+        </div>
+      </div>
+
+      <div class="carousel-foot">
+        <div class="carousel-caption"><span class="num" id="aolNum">01</span><span id="aolCaption"></span></div>
+        <div class="carousel-nav">
+          <button type="button" class="nav-circle nav-prev" id="aolPrev" aria-label="Previous">←</button>
+          <button type="button" class="nav-circle nav-next" id="aolNext" aria-label="Next">→</button>
+        </div>
+      </div>
+      <div class="dots" id="aolDots"></div>
+    </div>
+
+    <!-- ===== COFT tokenization journey ===== -->
+    <div class="reveal work-head" style="margin:56px 0 12px">
+      <div class="work-section-title">Card-on-File Tokenization</div>
+      <div style="font-size:13px;color:var(--ink55)">Paytm Payments Gateway · the shopper's journey</div>
+    </div>
+    <div class="reveal work-intro">Saving a card without ever storing the raw number. The PAN is swapped for a <strong>network token</strong> — so returning checkouts take seconds, and no card data lives in the merchant's database.</div>
+
+    <div class="reveal carousel">
+      <div class="carousel-track" id="coftTrack">
+
+        <!-- step 1: token request -->
+        <div class="slide slide-center">
+          <div class="slide-tag"><span class="dot"></span><span class="label">SHOPPER</span></div>
+          <div style="width:340px;max-width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:24px;box-sizing:border-box">
+            <div style="font-size:13px;font-weight:700;margin-bottom:16px">Payment details</div>
+            <div style="font-size:11px;color:var(--ink55);margin-bottom:5px">Card number</div>
+            <div style="border:1.5px solid var(--line);border-radius:8px;padding:11px 13px;font-family:ui-monospace,Menlo,monospace;font-size:14px;letter-spacing:.05em;display:flex;justify-content:space-between">4242 4242 4242 4242 <span style="color:var(--accent)">VISA</span></div>
+            <div style="display:flex;gap:10px;margin-top:12px">
+              <div style="flex:1"><div style="font-size:11px;color:var(--ink55);margin-bottom:5px">Expiry</div><div style="border:1.5px solid var(--line);border-radius:8px;padding:11px 13px;font-family:ui-monospace,Menlo,monospace;font-size:14px">08 / 28</div></div>
+              <div style="flex:1"><div style="font-size:11px;color:var(--ink55);margin-bottom:5px">CVV</div><div style="border:1.5px solid var(--line);border-radius:8px;padding:11px 13px;font-family:ui-monospace,Menlo,monospace;font-size:14px">•••</div></div>
+            </div>
+            <div style="display:flex;gap:11px;align-items:flex-start;margin-top:16px;background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:10px;padding:13px">
+              <div style="width:19px;height:19px;border-radius:5px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:12px;flex:none">✓</div>
+              <div style="font-size:12.5px;line-height:1.5;color:var(--ink)">Save this card securely for next time <span style="display:block;color:var(--ink55);font-size:11px;margin-top:2px">RBI-compliant · the number is never stored</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- step 2: merchant -> card network -->
+        <div class="slide slide-center">
+          <div class="slide-tag"><span class="dot"></span><span class="label">MERCHANT → CARD NETWORK</span></div>
+          <div style="width:100%;max-width:840px;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:28px;text-align:center;box-sizing:border-box">
+            <div style="font-size:14px;font-weight:700">Requesting a token from the card network</div>
+            <div style="font-size:12.5px;color:var(--ink55);margin-top:6px;line-height:1.5">The merchant passes the card to the network, which returns a token that's forwarded to the issuing bank — the number never lands in the store.</div>
+            <div style="display:flex;align-items:center;gap:12px;margin-top:26px;justify-content:center;flex-wrap:wrap">
+              <div style="flex:none;display:flex;flex-direction:column;align-items:center;gap:7px">
+                <div style="border:1.5px solid var(--line);border-radius:10px;height:60px;width:70px;display:grid;place-items:center;background:#fff">
+                  <svg width="40" height="38" viewBox="0 0 40 38" fill="none" stroke="#241f1a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13h30l-3-7H8z" fill="#f79e1b" fill-opacity="0.25"></path><path d="M5 13v22h30V13"></path><path d="M5 13l3-7h24l3 7"></path><path d="M5 13c0 3 2.5 5 5 5s5-2 5-5c0 3 2.5 5 5 5s5-2 5-5c0 3 2.5 5 5 5s5-2 5-5"></path><path d="M16 35V24h8v11"></path></svg>
+                </div>
+                <span style="font-size:10.5px;font-weight:600;color:var(--ink55)">Merchant</span>
+              </div>
+              <div style="color:var(--accent);font-size:24px;font-weight:700;flex:none">→</div>
+              <div style="display:flex;gap:8px;flex:none">
+                <div style="border:1.5px solid var(--line);border-radius:10px;height:60px;width:64px;display:grid;place-items:center;background:#fff">
+                  <svg width="46" height="18" viewBox="0 0 52 20" fill="none"><text x="0" y="16" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-weight="700" font-size="19" letter-spacing="1" fill="#1a1f71">VISA</text></svg>
+                </div>
+                <div style="border:1.5px solid var(--line);border-radius:10px;height:60px;width:64px;display:grid;place-items:center;background:#fff">
+                  <svg width="38" height="25" viewBox="0 0 40 26"><circle cx="15" cy="13" r="11" fill="#eb001b"></circle><circle cx="25" cy="13" r="11" fill="#f79e1b" fill-opacity="0.9"></circle><path d="M20 4.6a11 11 0 0 0 0 16.8 11 11 0 0 0 0-16.8z" fill="#ff5f00"></path></svg>
+                </div>
+                <div style="border:1.5px solid var(--line);border-radius:10px;height:60px;width:64px;display:grid;place-items:center;background:#fff">
+                  <svg width="40" height="25" viewBox="0 0 42 26"><rect width="42" height="26" rx="3" fill="#006fcf"></rect><text x="21" y="11.5" text-anchor="middle" font-family="'Public Sans',Arial,sans-serif" font-weight="800" font-size="6.5" letter-spacing="0.3" fill="#fff">AMERICAN</text><text x="21" y="19.5" text-anchor="middle" font-family="'Public Sans',Arial,sans-serif" font-weight="800" font-size="6.5" letter-spacing="0.3" fill="#fff">EXPRESS</text></svg>
+                </div>
+                <div style="border:1.5px solid var(--line);border-radius:10px;height:60px;width:64px;display:grid;place-items:center;background:#fff">
+                  <svg width="44" height="25" viewBox="0 0 46 26"><circle cx="13" cy="13" r="11" fill="#0079be"></circle><circle cx="13" cy="13" r="6.5" fill="#fff"></circle><circle cx="13" cy="13" r="3" fill="#0079be"></circle><text x="27" y="17" font-family="'Public Sans',Arial,sans-serif" font-weight="700" font-size="7" fill="#0079be">Diners</text></svg>
+                </div>
+              </div>
+              <div style="flex:none;display:flex;flex-direction:column;align-items:center;gap:3px">
+                <span style="font-family:ui-monospace,Menlo,monospace;font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--accent);text-transform:uppercase">token</span>
+                <span style="color:var(--accent);font-size:24px;font-weight:700;line-height:1">→</span>
+              </div>
+              <div style="flex:none;display:flex;flex-direction:column;align-items:center;gap:7px">
+                <div style="border:1.5px solid var(--line);border-radius:10px;height:60px;width:70px;display:grid;place-items:center;background:#fff">
+                  <svg width="40" height="36" viewBox="0 0 40 36" fill="none" stroke="#241f1a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4L5 12h30z" fill="#f79e1b" fill-opacity="0.25"></path><path d="M5 12h30"></path><path d="M8 12v16M15 12v16M25 12v16M32 12v16"></path><path d="M4 28h32"></path><path d="M3 32h34"></path></svg>
+                </div>
+                <span style="font-size:10.5px;font-weight:600;color:var(--ink55)">Issuing bank</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- step 3: token issuance -->
+        <div class="slide slide-center">
+          <div class="slide-tag"><span class="dot"></span><span class="label">CARD NETWORK</span></div>
+          <div style="width:340px;max-width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:32px 24px;text-align:center;box-sizing:border-box">
+            <div style="width:56px;height:56px;border-radius:99px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:28px;margin:0 auto">✓</div>
+            <div style="font-size:16px;font-weight:700;margin-top:16px">Card saved securely</div>
+            <div style="font-size:12.5px;color:var(--ink55);margin-top:6px;line-height:1.5">The network issued a token. The store keeps this token — not your card number.</div>
+            <div style="display:inline-flex;gap:10px;align-items:center;margin-top:16px;border:1.5px dashed var(--accent);border-radius:8px;padding:9px 14px;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--accent)">tok · •••• 4242</div>
+          </div>
+        </div>
+
+        <!-- step 4: returning payment -->
+        <div class="slide slide-center">
+          <div class="slide-tag"><span class="dot"></span><span class="label">SHOPPER → MERCHANT</span></div>
+          <div style="width:340px;max-width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:24px;box-sizing:border-box">
+            <div style="font-size:13px;font-weight:700;margin-bottom:14px">Welcome back — pick a card</div>
+            <div style="display:flex;gap:12px;align-items:center;border:1.5px solid var(--accent);border-radius:10px;padding:14px;background:var(--accent-soft)">
+              <div style="width:18px;height:18px;border-radius:99px;border:5px solid var(--accent);flex:none"></div>
+              <div style="flex:1"><div style="font-family:ui-monospace,Menlo,monospace;font-size:14px;letter-spacing:.05em">•••• •••• •••• 4242</div><div style="font-size:11px;color:var(--ink55);margin-top:2px">Expires 08/28</div></div>
+              <span style="font-size:12px;font-weight:700;color:var(--accent)">VISA</span>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;margin-top:14px">
+              <div style="flex:1;font-size:11px;color:var(--ink55)">Enter CVV</div>
+              <div style="width:70px;border:1.5px solid var(--line);border-radius:8px;padding:9px 12px;font-family:ui-monospace,Menlo,monospace;font-size:14px;text-align:center">•••</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="behind">
+        <div class="behind-label">Behind the scenes</div>
+        <div class="flow" id="coftFlow">
+          <div class="flow-node" data-node="0">Shopper</div>
+          <div class="flow-arrow" data-arrow="0">→</div>
+          <div class="flow-node" data-node="1">Merchant</div>
+          <div class="flow-arrow" data-arrow="1">→</div>
+          <div class="flow-node" data-node="2">Card Network</div>
+          <div class="flow-arrow" data-arrow="2">→</div>
+          <div class="flow-node" data-node="3">Issuing Bank</div>
+        </div>
+      </div>
+
+      <div class="carousel-foot">
+        <div class="carousel-caption"><span class="num" id="coftNum">01</span><span id="coftCaption"></span></div>
+        <div class="carousel-nav">
+          <button type="button" class="nav-circle nav-prev" id="coftPrev" aria-label="Previous">←</button>
+          <button type="button" class="nav-circle nav-next" id="coftNext" aria-label="Next">→</button>
+        </div>
+      </div>
+      <div class="dots" id="coftDots"></div>
+    </div>
+
+    <!-- ===== Express Checkout journey ===== -->
+    <div class="reveal work-head" style="margin:56px 0 12px">
+      <div class="work-section-title">Shiprocket Express Checkout</div>
+      <div style="font-size:13px;color:var(--ink55)">Shopify → Fastrr one-page checkout · the shopper's journey</div>
+    </div>
+    <div class="reveal work-intro">One identifier collapses the multi-step Shopify checkout into a single screen — saved address, delivery, rewards and payment all recalled instantly. Fewer steps, <strong>less drop-off</strong>.</div>
+
+    <div class="reveal carousel">
+      <div class="carousel-track" id="xcTrack">
+
+        <!-- E1: Buy Now -->
+        <div class="slide slide-center">
+          <div class="slide-tag"><span class="dot"></span><span class="label">SHOPPER</span></div>
+          <div style="width:340px;max-width:100%;background:#fff;border:1.5px solid rgba(0,0,0,.1);border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.1)">
+            <img src="https://colorfulstandard.com/cdn/shop/files/CS6010_Male_OrganicCottonCap-DeepBlack_2_19ff1aee-3baa-4093-ab92-dcb114b0fbfa.jpg?v=1738186435&width=2048" alt="CAP" style="width:100%;height:190px;object-fit:cover;display:block">
+            <div style="padding:18px 20px 20px">
+              <div style="font-size:16px;font-weight:700;color:#1a1a1a">CAP</div>
+              <div style="font-size:15px;color:#1a1a1a;margin-top:3px">$20.00</div>
+              <div style="margin-top:16px;background:#111;color:#fff;border-radius:10px;padding:14px;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px">Buy Now <span style="display:inline-flex;gap:3px"><span style="width:16px;height:16px;border-radius:99px;background:#5b46e5"></span><span style="width:16px;height:16px;border-radius:99px;background:#22c55e"></span></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- E2: native Shopify checkout -->
+        <div class="slide">
+          <div class="slide-tag"><span class="dot"></span><span class="label">SHOPPER · NATIVE SHOPIFY CHECKOUT (MANUAL)</span></div>
+          <div style="width:380px;max-width:100%;background:#fff;border:1.5px solid rgba(0,0,0,.1);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 8px 30px rgba(0,0,0,.08);box-sizing:border-box">
+            <div style="font-size:15px;font-weight:700;color:#1a1a1a">Checkout</div>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:#5a5a5a;margin-bottom:6px">Contact</div>
+              <div style="border:1.5px solid #d9d9d9;border-radius:8px;padding:11px 12px;font-size:13px;color:#b0b0b0">Email</div>
+            </div>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:#5a5a5a;margin-bottom:6px">Delivery</div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="border:1.5px solid #d9d9d9;border-radius:8px;padding:11px 12px;font-size:13px;color:#b0b0b0">Country / Region</div>
+                <div style="display:flex;gap:8px"><div style="flex:1;border:1.5px solid #d9d9d9;border-radius:8px;padding:11px 12px;font-size:13px;color:#b0b0b0">First name</div><div style="flex:1;border:1.5px solid #d9d9d9;border-radius:8px;padding:11px 12px;font-size:13px;color:#b0b0b0">Last name</div></div>
+                <div style="border:1.5px solid #d9d9d9;border-radius:8px;padding:11px 12px;font-size:13px;color:#b0b0b0">Address</div>
+                <div style="display:flex;gap:8px"><div style="flex:1;border:1.5px solid #d9d9d9;border-radius:8px;padding:11px 12px;font-size:13px;color:#b0b0b0">City</div><div style="width:80px;border:1.5px solid #d9d9d9;border-radius:8px;padding:11px 12px;font-size:13px;color:#b0b0b0">State</div><div style="width:74px;border:1.5px solid #d9d9d9;border-radius:8px;padding:11px 12px;font-size:13px;color:#b0b0b0">ZIP</div></div>
+                <div style="border:1.5px solid #d9d9d9;border-radius:8px;padding:11px 12px;font-size:13px;color:#b0b0b0">Phone</div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:#5a5a5a;margin-bottom:6px">Payment</div>
+              <div style="border:1.5px solid #d9d9d9;border-radius:8px;padding:11px 12px;font-size:13px;color:#b0b0b0">Card number</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- E3: one-page checkout -->
+        <div class="slide">
+          <div class="slide-tag"><span class="dot"></span><span class="label">SHIPROCKET NETWORK · RECALL, REVIEW &amp; PAY</span></div>
+          <div style="width:380px;max-width:100%;background:#f4f3f8;border:1.5px solid rgba(0,0,0,.08);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box">
+            <div style="display:flex;align-items:center;justify-content:center;gap:6px"><span style="width:9px;height:16px;background:#5b46e5;border-radius:2px;transform:skewX(-8deg)"></span><span style="width:9px;height:16px;background:#22c55e;border-radius:2px;transform:skewX(-8deg)"></span></div>
+            <div style="background:#fff;border-radius:12px;padding:14px 16px">
+              <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:14px;font-weight:700;color:#1a1a1a">Order summary <span style="color:#8a8a8a;font-weight:400">(1 Item)</span></span><span style="font-size:14px;color:#1a1a1a"><span style="color:#b0b0b0;text-decoration:line-through">$25</span> <strong>$20</strong> ›</span></div>
+            </div>
+            <div style="background:#fff;border-radius:12px;padding:14px 16px">
+              <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:14px;font-weight:700;color:#1a1a1a">Delivery details</span><span style="font-size:13px;font-weight:600;color:#5b46e5">Change</span></div>
+              <div style="display:flex;align-items:center;gap:8px;margin-top:8px"><span style="font-size:13px;font-weight:600;color:#1a1a1a">Kevin Mirchandani</span><span style="font-size:10px;font-weight:600;color:#5b46e5;background:#efecff;border-radius:99px;padding:2px 8px">Home</span></div>
+              <div style="font-size:12px;color:#6a6a6a;margin-top:5px;line-height:1.45">Duffield Hall, 343 Campus Rd, Cornell University, Ithaca, NY 14853</div>
+              <div style="font-size:12px;color:#6a6a6a;margin-top:4px">📞 (555) 010-4901</div>
+            </div>
+            <div style="background:#fff;border-radius:12px;padding:14px 16px">
+              <div style="font-size:14px;font-weight:700;color:#1a1a1a;margin-bottom:10px">Pay via</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px dashed #e3e3e3">
+                <div style="font-size:13.5px;font-weight:600;color:#1a1a1a"> Apple Pay</div>
+                <div style="font-size:13.5px;font-weight:700;color:#1a1a1a">$20.00 ›</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px">
+                <div style="font-size:13.5px;font-weight:600;color:#1a1a1a">💳 Card payment</div>
+                <div style="font-size:13.5px;font-weight:700;color:#1a1a1a">$20.00 ⌄</div>
+              </div>
+            </div>
+            <div style="background:#111;color:#fff;border-radius:10px;padding:14px;font-size:15px;font-weight:700;text-align:center">Pay $20 · Buy Now</div>
+          </div>
+        </div>
+
+        <!-- E4: order placed -->
+        <div class="slide slide-center">
+          <div class="slide-tag"><span class="dot"></span><span class="label">FASTRR CHECKOUT → MERCHANT STORE</span></div>
+          <div style="width:340px;max-width:100%;background:#fff;border:1.5px solid rgba(0,0,0,.1);border-radius:16px;padding:40px 24px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.1);box-sizing:border-box">
+            <div style="width:64px;height:64px;border-radius:99px;background:#22c55e;color:#fff;display:grid;place-items:center;font-size:32px;margin:0 auto">✓</div>
+            <div style="font-size:18px;font-weight:700;color:#1a1a1a;margin-top:18px">Order placed · $20</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="behind">
+        <div class="behind-label">Behind the scenes</div>
+        <div class="flow" id="xcFlow">
+          <div class="flow-node" data-node="0">Shopper</div>
+          <div class="flow-arrow" data-arrow="0">→</div>
+          <div class="flow-node" data-node="1">Fastrr Checkout</div>
+          <div class="flow-arrow" data-arrow="1">→</div>
+          <div class="flow-node" data-node="2">Shiprocket Network</div>
+          <div class="flow-arrow" data-arrow="2">→</div>
+          <div class="flow-node" data-node="3">Merchant Store</div>
+        </div>
+      </div>
+
+      <div class="carousel-foot">
+        <div class="carousel-caption"><span class="num" id="xcNum">01</span><span id="xcCaption"></span></div>
+        <div class="carousel-nav">
+          <button type="button" class="nav-circle nav-prev" id="xcPrev" aria-label="Previous">←</button>
+          <button type="button" class="nav-circle nav-next" id="xcNext" aria-label="Next">→</button>
+        </div>
+      </div>
+      <div class="dots" id="xcDots"></div>
+    </div>
+
+    <!-- ===== more projects ===== -->
+    <div class="projects">
+      <div class="reveal project-card project-cmsx">
+        <div class="project-media">
+          <div class="project-media-inner">
+            <img src="assets/uploads/cmsx-logo.svg" alt="CMSX logo">
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-title">CMSX — Cornell's Course Management System</div>
+          <div class="project-meta">M.Eng Project · Advisor: Prof. Andrew Myers · 2026</div>
+          <div class="project-desc">Built monitoring, analytics, and alerting with Grafana, OpenTelemetry, and Prometheus. Improved read-heavy endpoint performance 14× by replacing EclipseLink's optimistic-locking validation with batched SELECT queries.</div>
+          <div class="project-tags">
+            <span class="tag">Grafana</span>
+            <span class="tag">OpenTelemetry</span>
+            <span class="tag">Prometheus</span>
+            <span class="tag">JMeter</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal project-card project-eta">
+        <div class="project-eta-media">
+          <eta-carousel src="assets/uploads/cs5120-course-showcase.pdf" interval="3800" arrows="true"></eta-carousel>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Eta Compiler</div>
+          <div class="project-meta">CS 5120 — Compilers · 2026</div>
+          <div class="project-desc">Multi-pass Eta language compiler in Java targeting x86-64 — constant folding optimization over a tree-based IR, plus CUP parser grammar disambiguation fixes.</div>
+          <div class="project-note">Step through the course showcase — six stages from source to silicon.</div>
+          <div class="project-tags">
+            <span class="tag">Java</span>
+            <span class="tag">x86-64</span>
+            <span class="tag">CUP</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SKILLS + EDUCATION ============ -->
+  <div id="education" class="section split">
+    <div class="reveal">
+      <div class="split-title">Skills</div>
+      <div class="skills-list">
+        <div><b>Languages —</b> Java, C++, Python, SQL, NoSQL</div>
+        <div><b>Frameworks —</b> Spring Boot, Hibernate, RESTful APIs, Microservices, ElasticSearch, Redis, Kafka</div>
+        <div><b>Infra &amp; Tools —</b> Kubernetes, Docker, Jenkins, AWS (EC2, S3, SES), NGINX, MySQL, PostgreSQL, MongoDB, ClickHouse</div>
+        <div><b>Observability —</b> Grafana, Prometheus, OpenTelemetry, JMeter</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="split-title">Education</div>
+      <div class="edu-item">
+        <div class="edu-school">Cornell University</div>
+        <div class="edu-meta">M.Eng, Computer Science · Jan 2026 – Dec 2026 · Ithaca, NY</div>
+        <div class="edu-detail">Software Development Lifecycle · Compilers · Cloud Computing · Machine Learning</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-school">Delhi Technological University</div>
+        <div class="edu-meta">B.Tech, Software Engineering · 2018 – 2022 · New Delhi, India</div>
+      </div>
+      <div class="edu-item edu-awards">
+        <span class="star">★</span> Excellence Award, Shiprocket (Apr '25) &nbsp;·&nbsp; <span class="star">★</span> Rising Star, Paytm (Jun '23)
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CONTACT / FOOTER ============ -->
+  <div class="footer">
+    <div class="reveal footer-headline">Let's talk about your backend.<em> I'm graduating December 2026.</em></div>
+    <div class="reveal footer-actions">
+      <a href="mailto:km2285@cornell.edu" class="footer-btn-accent">km2285@cornell.edu</a>
+      <a href="https://github.com/TheRealKevin" target="_blank" class="footer-btn-outline">GitHub ↗</a>
+      <a href="assets/uploads/resume.pdf" target="_blank" class="footer-btn-outline">Resume ↗</a>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Kevin Mirchandani</span>
+    </div>
+  </div>
+
+</div>
+
+<script src="assets/js/eta-carousel.js"></script>
+<script>
+(() => {
+  const root = document.getElementById('root');
+
+  // ---------------------------------------------------------------------
+  // Theme
+  // ---------------------------------------------------------------------
+  const THEMES = {
+    light: {
+      '--bg': '#f7f2ea', '--bg2': '#241f1a', '--card': '#fffdf9',
+      '--ink': '#241f1a', '--ink70': 'rgba(36,31,26,.72)', '--ink55': 'rgba(36,31,26,.55)',
+      '--line': 'rgba(36,31,26,.14)', '--accent-soft': 'rgba(203,116,58,.08)',
+      '--footer-ink': 'rgba(247,242,234,.75)', '--accent': 'oklch(0.58 0.14 45)'
+    },
+    dark: {
+      '--bg': '#181310', '--bg2': '#0e0b08', '--card': '#211b16',
+      '--ink': '#f0e9df', '--ink70': 'rgba(240,233,223,.72)', '--ink55': 'rgba(240,233,223,.55)',
+      '--line': 'rgba(240,233,223,.16)', '--accent-soft': 'rgba(222,140,80,.12)',
+      '--footer-ink': 'rgba(240,233,223,.75)', '--accent': 'oklch(0.72 0.13 45)'
+    }
+  };
+  const themeToggle = document.getElementById('themeToggle');
+  let theme = 'light';
+
+  function applyTheme(next) {
+    theme = next;
+    const vars = THEMES[next];
+    for (const k in vars) root.style.setProperty(k, vars[k]);
+    document.body.style.background = vars['--bg'];
+    themeToggle.textContent = next === 'dark' ? '☀' : '☾';
+  }
+  themeToggle.addEventListener('click', () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('km-portfolio-theme', next);
+    applyTheme(next);
+  });
+  (() => {
+    const saved = localStorage.getItem('km-portfolio-theme');
+    applyTheme(saved === 'dark' || saved === 'light' ? saved : 'light');
+  })();
+
+  // ---------------------------------------------------------------------
+  // Scroll reveal
+  // ---------------------------------------------------------------------
+  const observer = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        observer.unobserve(e.target);
+      }
+    }
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+  // ---------------------------------------------------------------------
+  // Experience tabs
+  // ---------------------------------------------------------------------
+  const JOBS = [
+    {
+      name: 'Shiprocket', role: 'Software Engineer', company: 'Shiprocket',
+      dates: 'Jun 2024 — Dec 2025', location: 'Gurugram, India',
+      bullets: [
+        'Designed Abandon Order Links, a scalable low-latency distributed system that triggers WhatsApp payment links on cart abandonment — recovering an average 17% of lost sales.',
+        'Led architecture and implementation of A/B Testing for custom checkout rules (RTO risk, shipping charges, COD restrictions) for Shopify Marketplace sellers.',
+        "Built a gift voucher engine on Shopify's GraphQL API (+7.9% conversions) and the FOMO exit-intent coupon feature (+13% conversion, +47.3% retention)."
+      ],
+      tags: ['Java', 'Spring Boot', 'Kafka', 'Redis', 'MySQL']
+    },
+    {
+      name: 'Paytm', role: 'Backend Engineer', company: 'Paytm',
+      dates: 'Jun 2022 — May 2024', location: 'Noida, India',
+      bullets: [
+        'Developed Card-on-File Tokenization (COFT) and Guest Checkout Tokenization (Alt-Id) in the Payments Gateway, eliminating the need to store or transmit raw card data.',
+        'Contributed to HLD/LLD and development of Bin-Center, a large-scale multi-threaded microservice on MongoDB for card-BIN attribute retrieval.',
+        'Integrated the Visa BIN Attribute Sharing Service and Amex PAR REST API for transaction data sharing.'
+      ],
+      tags: ['Java', 'Spring Boot', 'MongoDB', 'Microservices']
+    },
+    {
+      name: 'Cornell (CMSX)', role: 'M.Eng Project', company: 'Cornell CMSX',
+      dates: 'Jan 2026 — Present', location: 'Ithaca, NY',
+      bullets: [
+        'Implemented monitoring, analytics, and alerting with Grafana, OpenTelemetry, and Prometheus — improving observability to pinpoint high-impact errors and bottlenecks.',
+        "Improved performance 14x by replacing EclipseLink's UPDATE-based optimistic-locking validation with batched SELECT queries on read-heavy endpoints."
+      ],
+      tags: ['Java', 'Grafana', 'OpenTelemetry', 'Prometheus', 'JMeter']
+    }
+  ];
+  const jobTabs = document.getElementById('jobTabs');
+  const jobRole = document.getElementById('jobRole');
+  const jobMeta = document.getElementById('jobMeta');
+  const jobBullets = document.getElementById('jobBullets');
+  const jobTags = document.getElementById('jobTags');
+  let activeJob = 0;
+
+  function renderJob() {
+    const j = JOBS[activeJob];
+    jobTabs.querySelectorAll('.job-tab').forEach((el, i) => el.classList.toggle('active', i === activeJob));
+    jobRole.innerHTML = j.role + ' <span>@ ' + j.company + '</span>';
+    jobMeta.textContent = j.dates + ' · ' + j.location;
+    jobBullets.innerHTML = j.bullets.map(t => '<div class="job-bullet"><span class="mark">▸</span><span>' + t + '</span></div>').join('');
+    jobTags.innerHTML = j.tags.map(t => '<span class="tag">' + t + '</span>').join('');
+  }
+  JOBS.forEach((j, i) => {
+    const btn = document.createElement('div');
+    btn.className = 'job-tab';
+    btn.textContent = j.name;
+    btn.addEventListener('click', () => { activeJob = i; renderJob(); });
+    jobTabs.appendChild(btn);
+  });
+  renderJob();
+
+  // ---------------------------------------------------------------------
+  // Generic carousel + actor-flow-diagram controller
+  // ---------------------------------------------------------------------
+  function node(on) {
+    return on
+      ? { bg: 'var(--accent)', color: '#fff', border: 'var(--accent)' }
+      : { bg: 'transparent', color: 'var(--ink55)', border: 'var(--line)' };
+  }
+  function arrow(s) {
+    return s === 'off'
+      ? { color: 'var(--line)', char: '→' }
+      : { color: 'var(--accent)', char: s === 'back' ? '←' : '→' };
+  }
+
+  function makeCarousel({ trackId, prevId, nextId, dotsId, numId, captionId, flowId, count, steps, flows }) {
+    const track = document.getElementById(trackId);
+    const dotsWrap = document.getElementById(dotsId);
+    const numEl = document.getElementById(numId);
+    const captionEl = document.getElementById(captionId);
+    const flowEl = flowId ? document.getElementById(flowId) : null;
+    let index = 0;
+
+    const dots = [];
+    for (let i = 0; i < count; i++) {
+      const d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'dot-btn';
+      d.setAttribute('aria-label', 'Go to step ' + (i + 1));
+      d.addEventListener('click', () => { index = i; render(); });
+      dotsWrap.appendChild(d);
+      dots.push(d);
+    }
+
+    function render() {
+      track.style.transform = 'translateX(-' + (index * 100) + '%)';
+      numEl.textContent = '0' + (index + 1);
+      captionEl.textContent = steps[index];
+      dots.forEach((d, i) => {
+        d.style.width = i === index ? '24px' : '7px';
+        d.style.background = i === index ? 'var(--accent)' : 'var(--line)';
+      });
+      if (flowEl && flows) {
+        const f = flows[index];
+        const nodes = flowEl.querySelectorAll('[data-node]');
+        const arrows = flowEl.querySelectorAll('[data-arrow]');
+        nodes.forEach((el, i) => {
+          const n = node(f.n[i]);
+          el.style.background = n.bg;
+          el.style.color = n.color;
+          el.style.borderColor = n.border;
+        });
+        arrows.forEach((el, i) => {
+          const a = arrow(f.a[i]);
+          el.style.color = a.color;
+          el.textContent = a.char;
+        });
+      }
+    }
+    function go(delta) { index = ((index + delta) % count + count) % count; render(); }
+
+    document.getElementById(prevId).addEventListener('click', () => go(-1));
+    document.getElementById(nextId).addEventListener('click', () => go(1));
+    render();
+    return { advance: () => go(1) };
+  }
+
+  const aolSteps = [
+    'A WhatsApp message reaches the shopper — the product image, a friendly nudge, and a one-tap link to resume checkout. No app install, no login.',
+    'Tapping the link reopens the Shiprocket express checkout with everything prefilled — the shopper reviews and pays in seconds.',
+    'Order confirmed — a WhatsApp message returns with the item, quantity, price and order total, recovering a sale that would otherwise have been lost.'
+  ];
+  // actors [Shopper, WhatsApp, Shiprocket, Merchant Store]; arrows [S-W, W-Sh, Sh-M]
+  const aolFlows = [
+    { n: [1, 1, 1, 0], a: ['back', 'back', 'off'] },
+    { n: [1, 1, 1, 0], a: ['fwd', 'fwd', 'off'] },
+    { n: [1, 1, 1, 1], a: ['back', 'back', 'back'] }
+  ];
+
+  const coftSteps = [
+    'Shopper enters their card and opts in to save it. The merchant captures consent and passes the card on — one time only.',
+    'Instead of storing the number, the merchant requests a token from the card network (Visa / Mastercard / RuPay), which forwards it to the issuing bank.',
+    'The network issues a domain-restricted token. The merchant stores the token, never the card number.',
+    "Next visit, the shopper taps their saved card. The merchant sends the token; the network de-tokenizes it back to the real card."
+  ];
+  // actors [Shopper, Merchant, Network, Issuer]; arrows [S-M, M-N, N-I]
+  const coftFlows = [
+    { n: [1, 1, 0, 0], a: ['fwd', 'off', 'off'] },
+    { n: [0, 1, 1, 1], a: ['off', 'fwd', 'fwd'] },
+    { n: [0, 1, 1, 1], a: ['off', 'back', 'back'] },
+    { n: [1, 1, 1, 0], a: ['fwd', 'fwd', 'off'] }
+  ];
+
+  const xcSteps = [
+    'Shopper taps Buy Now on the Shopify store — skipping the long native checkout entirely.',
+    "The old way: Shopify's native checkout makes the shopper type their email, full address, and card details by hand across several steps.",
+    'The Shiprocket way: the returning shopper is recognized and everything is prefilled — review and pay in one tap on a single screen.',
+    "The order is pushed straight to the merchant's store — one screen instead of five, cutting checkout drop-off."
+  ];
+  // actors [Shopper, Fastrr Checkout, Shiprocket Network, Merchant Store]; arrows [S-C, C-N, N-M]
+  const xcFlows = [
+    { n: [1, 1, 0, 0], a: ['fwd', 'off', 'off'] },
+    { n: [1, 0, 0, 1], a: ['off', 'off', 'off'] },
+    { n: [1, 1, 1, 0], a: ['fwd', 'back', 'off'] },
+    { n: [0, 1, 0, 1], a: ['off', 'off', 'fwd'] }
+  ];
+
+  const aol = makeCarousel({ trackId: 'aolTrack', prevId: 'aolPrev', nextId: 'aolNext', dotsId: 'aolDots', numId: 'aolNum', captionId: 'aolCaption', flowId: 'aolFlow', count: 3, steps: aolSteps, flows: aolFlows });
+  const coft = makeCarousel({ trackId: 'coftTrack', prevId: 'coftPrev', nextId: 'coftNext', dotsId: 'coftDots', numId: 'coftNum', captionId: 'coftCaption', flowId: 'coftFlow', count: 4, steps: coftSteps, flows: coftFlows });
+  const xc = makeCarousel({ trackId: 'xcTrack', prevId: 'xcPrev', nextId: 'xcNext', dotsId: 'xcDots', numId: 'xcNum', captionId: 'xcCaption', flowId: 'xcFlow', count: 4, steps: xcSteps, flows: xcFlows });
+
+  setInterval(() => { aol.advance(); coft.advance(); xc.advance(); }, 3800);
+})();
+</script>
+</body>
+</html>
